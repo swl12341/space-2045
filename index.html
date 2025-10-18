@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2045：地球末日 - 女航天员的最后任务</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 场景1：地球余晖 -->
+        <div class="scene" id="scene1">
+            <div class="earth-container">
+                <div class="earth"></div>
+                <div class="earth-glow"></div>
+            </div>
+            <div class="scene-text">
+                <h1>2045年，地球的最后一夜</h1>
+                <p>星辰冷寂，轨道上孤独的航天机舱漂浮...</p>
+                <button class="start-btn" onclick="startMission()">启动通信</button>
+            </div>
+            <div class="stars"></div>
+        </div>
+
+        <!-- 场景2：指令接收 -->
+        <div class="scene hidden" id="scene2">
+            <div class="communication-panel">
+                <div class="radio-waves"></div>
+                <div class="screen">
+                    <div class="message">
+                        <h2>任务代号：黎明</h2>
+                        <p>目标：回收方舟核心，离开地球轨道</p>
+                        <p class="status">通信建立中...</p>
+                    </div>
+                </div>
+            </div>
+            <button class="next-btn" onclick="showMemories()">继续</button>
+        </div>
+
+        <!-- 场景3：回忆浮现 -->
+        <div class="scene hidden" id="scene3">
+            <div class="memory-overlay">
+                <div class="memory-scene">
+                    <div class="family-photo">
+                        <div class="warm-light"></div>
+                        <p class="memory-text">那是地球的春天。风很暖，蓝天里没有告别...</p>
+                    </div>
+                </div>
+            </div>
+            <button class="next-btn" onclick="startEngine()">启动推进器</button>
+        </div>
+
+        <!-- 场景4：推进启动 -->
+        <div class="scene hidden" id="scene4">
+            <div class="engine-panel">
+                <div class="engine-gauge">
+                    <div class="gauge-fill"></div>
+                    <div class="gauge-text">推进器功率</div>
+                </div>
+                <div class="countdown">
+                    <span id="countdown">120</span>
+                    <p>距离地球爆炸还有</p>
+                </div>
+            </div>
+            <button class="thrust-btn" onmousedown="startThrust()" onmouseup="stopThrust()" ontouchstart="startThrust()" ontouchend="stopThrust()">
+                长按推进
+            </button>
+        </div>
+
+        <!-- 场景5：地球毁灭 -->
+        <div class="scene hidden" id="scene5">
+            <div class="explosion-container">
+                <div class="explosion"></div>
+                <div class="earth-destroyed"></div>
+                <div class="light-flash"></div>
+            </div>
+            <div class="explosion-text">
+                <p>她没有回头。那一刻，她看见人类的火种穿越黑夜...</p>
+            </div>
+        </div>
+
+        <!-- 场景6：星际航行 -->
+        <div class="scene hidden" id="scene6">
+            <div class="space-flight">
+                <div class="stars-flow"></div>
+                <div class="spacecraft"></div>
+            </div>
+            <div class="flight-text">
+                <p>此刻，她不再是航天员，而是人类的记忆...</p>
+            </div>
+            <button class="next-btn" onclick="showEnding()">继续旅程</button>
+        </div>
+
+        <!-- 场景7：结尾互动 -->
+        <div class="scene hidden" id="scene7">
+            <div class="star-field">
+                <div class="user-star"></div>
+            </div>
+            <div class="ending-panel">
+                <input type="text" id="userName" placeholder="输入您的名字" maxlength="20">
+                <button onclick="createStar()">点亮星辰</button>
+                <div class="ending-text">
+                    <p>地球终将熄灭，而你，成为新的光。</p>
+                    <p id="personalMessage"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频控制器 -->
+    <div class="audio-controls">
+        <button id="muteBtn" onclick="toggleMute()">🔊</button>
+        <input type="range" id="volumeSlider" min="0" max="100" value="50" oninput="changeVolume(this.value)">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
